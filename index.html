@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#141210">
+<meta name="format-detection" content="telephone=no">
+<meta name="description" content="Interactive touch interface for the Carlos Cortéz mural.">
+<title>Mural interactivo</title>
+<link rel="preload" href="./assets/Inter.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="./assets/mural-low.jpg" as="image">
+<link rel="preload" href="./assets/mural.jpg" as="image" fetchpriority="high">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+<div id="app" class="app">
+
+  <div id="stage" class="stage">
+
+    <div id="vp" class="mural-vp" data-scrollable>
+      <div id="sizer" class="sizer">
+        <div id="track" class="track">
+          <img id="mural" class="mural" src="./assets/mural.jpg" alt="" draggable="false" decoding="async" fetchpriority="high">
+          <!-- hotspot markers are injected here by app.js -->
+        </div>
+      </div>
+    </div>
+
+    <div class="fade fade-left"></div>
+    <div id="fadeRight" class="fade fade-right"></div>
+
+    <div id="scrim" class="scrim"></div>
+
+    <div id="hint" class="hint">
+      <span id="hintText" class="hint-text"></span>
+      <span class="hint-arrow">&rarr;</span>
+    </div>
+
+    <div id="panel" class="panel">
+      <div class="panel-head">
+        <div class="panel-head-labels">
+          <span id="tPoint" class="panel-kicker"></span>
+          <span id="panelNum" class="panel-num"></span>
+        </div>
+        <button id="btnClose" class="btn-round btn-ghost panel-close" type="button">&#10005;</button>
+      </div>
+
+      <div id="panelBody" class="panel-body" data-scrollable>
+        <p id="panelText" class="panel-text"></p>
+        <div id="panelSubs" class="panel-subs"></div>
+        <p id="panelAfter" class="panel-text" hidden></p>
+      </div>
+
+      <div class="panel-foot">
+        <button id="btnPrev" class="btn-step btn-prev" type="button"></button>
+        <button id="btnNext" class="btn-step btn-next" type="button"></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="bar">
+
+    <div id="langGroup" class="lang-group">
+      <button id="btnEs" class="lang-btn" type="button" data-lang="es">ES</button>
+      <button id="btnEn" class="lang-btn" type="button" data-lang="en">EN</button>
+    </div>
+
+    <div class="rail-wrap">
+      <div id="rail" class="rail">
+        <div class="rail-line"></div>
+        <div id="thumb" class="rail-thumb"></div>
+        <div id="ticks" class="rail-ticks"></div>
+      </div>
+      <div class="rail-meta">
+        <span id="tRail"></span>
+        <span id="progress"></span>
+      </div>
+    </div>
+
+    <button id="btnReset" class="btn-reset btn-ghost" type="button"></button>
+
+    <button id="btnInfo" class="btn-round btn-info" type="button">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="12" cy="12" r="9.25" stroke="currentColor" stroke-width="1.6"></circle>
+        <circle cx="12" cy="7.8" r="1.05" fill="currentColor"></circle>
+        <path d="M12 11v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+      </svg>
+    </button>
+  </div>
+
+  <div id="infoModal" class="modal-scrim" hidden>
+    <div id="infoCard" class="modal-card" data-scrollable>
+      <div class="modal-head">
+        <span id="tInfoTitle" class="modal-kicker"></span>
+        <button id="btnInfoClose" class="btn-round btn-ghost modal-close" type="button">&#10005;</button>
+      </div>
+      <p id="infoText" class="modal-text"></p>
+    </div>
+  </div>
+
+  <div id="calibPanel" class="calib" hidden>
+    <div class="calib-head">
+      <span class="calib-kicker">Calibración</span>
+      <button id="btnCalibOff" class="calib-x" type="button">&#10005;</button>
+    </div>
+    <p class="calib-note">Arrastra cada número a su posición exacta y copia el JSON resultante.</p>
+    <textarea id="calibJson" class="calib-json" readonly></textarea>
+    <button id="btnCopyCalib" class="calib-copy" type="button">Copiar JSON</button>
+  </div>
+
+</div>
+
+<script src="./app.js"></script>
+</body>
+</html>
